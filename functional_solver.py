@@ -1,5 +1,6 @@
 # functional_solver.py
 # Pure functional N Queens solver in Python using map, filter, and reduce
+N = 8
 
 from typing import List
 from functools import reduce
@@ -62,7 +63,7 @@ def board_with_indices(solution: List[int]) -> List[str]:
 
     return list(map(add_index, enumerate(format_solution(solution))))
 
-def get_example_output(n: int, limit: int = 3) -> dict:
+def get_example_output(n = N, limit: int = 3) -> dict:
     """
     Pure function: return a dictionary with solution count and sample boards.
     """
@@ -73,10 +74,11 @@ def get_example_output(n: int, limit: int = 3) -> dict:
     }
 
 # Example usage:
-result = get_example_output(8)
+result = get_example_output(N)
 print(result["solution_count"])       # 92
 for sol in result["sample_solutions"]:
     for row in sol:
         print(row)
 
     print()
+
