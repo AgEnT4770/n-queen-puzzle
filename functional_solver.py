@@ -20,7 +20,8 @@ def solve_n_queens(n: int, row: int = 0, queens: List[int] = None) -> List[List[
     Pure recursive solver for N Queens.
     Returns a list of solutions, each solution is a list of column positions.
     """
-    queens = queens or []
+    if queens is None:
+        queens = []
 
     if row == n:
         return [queens]  # base case: found a solution
@@ -77,4 +78,5 @@ print(result["solution_count"])       # 92
 for sol in result["sample_solutions"]:
     for row in sol:
         print(row)
+
     print()
